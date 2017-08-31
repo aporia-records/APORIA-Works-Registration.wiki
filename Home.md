@@ -118,8 +118,7 @@ Array elements for `NewWork()`:
 	'Lyric_Adaptation'			=> NEW, MOD, NON, ORI, REP, ADL, UNS or TRA
 	'Contact_Name'				=> not currently used
 	'Contact_ID'				=> not currently used
-	'CWR_Work_Type'				=> TA, AC, AR, AL, AM, BD, BL, CD, CL, CC, CT, DN, FM, FK, BG, SG,
-	 					   JZ, JG, LN, LA, NA, OP, PK, PP, RP, RK, RB, SD or SY
+	'CWR_Work_Type'				=> TA, AC, AR, AL, AM, BD, BL, CD, CL, CC, CT, DN, FM, FK, BG, SG, JZ, JG, LN, LA, NA, OP, PK, PP, RP, RK, RB, SD or SY
 	'Grand_Rights_Ind'			=> Y or N: Grand Rights indicator
 	'Composite_Component_Count'		=> Composite component count
 )
