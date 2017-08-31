@@ -11,7 +11,8 @@ http://members.cisac.org/CisacPortal/consulterDocument.do?id=22272
 Basic logic for creating a CWR file from song and recording metadata:
 
 1. Create a new instance of the `WorksRegistration` object using `WorksRegistration()`:
-```	$cwr = new WorksRegistration($submitter_code, $submitter_ipi);
+```	
+$cwr = new WorksRegistration($submitter_code, $submitter_ipi);
 ```
 
 2. Add recordings using `addTrack()` and `addRelease()`:
