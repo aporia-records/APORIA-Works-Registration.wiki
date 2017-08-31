@@ -2,10 +2,10 @@
 
 Before you attempt to use this library, you will need to have a solid understanding of the CWR file format.  CWR is a flat text file, where the first 3 characters of each line specify what type of data is contained in that line.  Before making use of this library, you should read both the Functional Specifications and the CWR User Manual:
 
-Functional Specifications for CWR 2.2:
+Functional Specifications for CWR 2.2:  
 http://members.cisac.org/CisacPortal/consulterDocument.do?id=29541
 
-CWR User Manual:
+CWR User Manual:  
 http://members.cisac.org/CisacPortal/consulterDocument.do?id=22272
 ***
 Basic logic for creating a CWR file from song and recording metadata:
