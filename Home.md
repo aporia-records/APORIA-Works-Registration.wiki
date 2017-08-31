@@ -22,10 +22,12 @@ $cwr = new WorksRegistration($submitter_code, $submitter_ipi);
 ```
 
 3. Add songs and song splits using `NewWork()`:
-```	$cwr->NewWork($song);
+```
+	$cwr->NewWork($song);
 ```
 4. Add share and collection rights (by territory) using `NewShare()` and `addTerritory()`:
-```	foreach($shares as $share)
+```
+	foreach($shares as $share)
 		if($share['Work_ID'] == $song['Work_ID'])
 		{
 			$cwr->NewShare($share);
@@ -36,32 +38,38 @@ $cwr = new WorksRegistration($submitter_code, $submitter_ipi);
 ```
 
 5. Add existing society registration numbers using `addXRef()`:
-```	if(isset($XRF[$song['Work_ID']]))
+```
+	if(isset($XRF[$song['Work_ID']]))
 		foreach($XRF[$song['Work_ID']] as $xrf)
 			$cwr->addXRef($xrf);
 ```
 
 6. Add song shareholder details using `addShareholder()`:
-```	foreach($shareholders as $shareholder)
+```
+	foreach($shareholders as $shareholder)
 		if(!$cwr->addShareholder($shareholder)) printf("%s\n", $cwr->LastMsg());
 ```
 
 7. Create CWR file data using `WriteCWR()`:
-```	$cwr->WriteCWR();
+```
+	$cwr->WriteCWR();
 	file_put_contents($cwr->cwr_filename(), $cwr->CWR_File_Contents);
 ```
 ***
 Basic logic to import works from a CWR file:
 
 1. Create a new instance of the WorksRegistration object using `WorksRegistration()`:
-```	$cwr = new WorksRegistration($submitter_code, $submitter_ipi);
+```
+	$cwr = new WorksRegistration($submitter_code, $submitter_ipi);
 ```
 2. Load the CWR file contents and parse it using `ReadCWR()`:
-```	$cwr->CWR_File_Contents = file_get_contents("CW170024088_APO.V21");
+```
+	$cwr->CWR_File_Contents = file_get_contents("CW170024088_APO.V21");
 	$cwr->ReadCWR();
 ```
 3. Loop through the resulting songs using `NextWork()` and `getWorkDetails()`:
-```	$cwr->CurrentWork = 0;
+```
+	$cwr->CurrentWork = 0;
 	while($cwr->NextWork())
 	{
 		$work = $cwr->getWorkDetails();
@@ -70,24 +78,29 @@ Basic logic to import works from a CWR file:
 		printf("\nWork:\n%s", $work['Title']);
 ```
 4. The percentage of a work controlled can be calculated using `percentageControlled()`:
-```		printf(" - This work is %02.2f%% controlled by the submitter.\n", $cwr->percentageControlled());
+```
+		printf(" - This work is %02.2f%% controlled by the submitter.\n", $cwr->percentageControlled());
 ```
 5. Loop through all of a song's shares using `NextShare()` and `getShareDetails()`:
-```		$cwr->CurrentShare = 0;
+```
+		$cwr->CurrentShare = 0;
 		while($cwr->NextShare()) 
 		{
 			$shareholder = $cwr->getShareDetails();
 			$ipi =& $shareholder['IPI'];
 ```
 6. Lookup the details of each shareholder by referencing the `Shareholders` array:		
-```			$shareholder['Name'] = $cwr->Shareholders[$ipi]['Name']." ".$cwr->Shareholders[$ipi]['First_Name'];
+```
+			$shareholder['Name'] = $cwr->Shareholders[$ipi]['Name']." ".$cwr->Shareholders[$ipi]['First_Name'];
 			printf("\nShareholder:\n%s (%d) - %0.2f%% / %0.2f%%\n", $shareholder['Name'], $shareholder['IPI'], $shareholder['PR_Ownership_Share'], $shareholder['MR_Ownership_Share']);
 ```
 7. Collection rights for the current share can be found in the TIS records specified in the CWR file using `getTISentries()`:
-```			$tis_entries = $cwr->getTISentries();
+```
+			$tis_entries = $cwr->getTISentries();
 ```
 8. Collection rights can also be determined for every individual ISO country code by using `getCollectionValues()`:
-```			if($collection_shares = $cwr->getCollectionValues())
+```
+			if($collection_shares = $cwr->getCollectionValues())
 			{
 				printf("Collection rights in %d territories - derived from %s TIS statement(s):\n", count($collection_shares), count($tis_entries));
 				foreach($tis_entries as $tis) printf("TIS %04d (%s): %s\n", $tis['TIS-N'], $tis['Indicator'], $tis['Name']);
