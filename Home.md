@@ -21,23 +21,29 @@ $cwr = new WorksRegistration($submitter_code, $submitter_ipi);
 	foreach($releases as $r) $cwr->addRelease($r);
 ```
 
-3. Add songs and song splits using `NewWork()`:
+3. Add songs using `NewWork()`:
 ```
 	$cwr->NewWork($song);
 ```
-4. Add share and collection rights (by territory) using `NewShare()` and `addTerritory()`:
+4. Add song splits and collection rights (by territory) using `NewShare()` and `addTerritory()`:
 ```
 	foreach($shares as $share)
 	{
 		$cwr->NewShare($share);
-		foreach($Territory[$share['Territory_Set']] as $territory)
-			$cwr->addTerritory($territory['TIS_Number'], $territory['Indicator']);
+		$cwr->addTerritory(2136, array('Indicator' => 'I', 'PR_Collection_Share' => 50.00)); // Include "World" for this shareholder
+		$cwr->addTerritory(840, array('Indicator' => 'E'));  // Exclude "United States" for this shareholder
 	}
 ```
 
 5. Add existing society registration numbers using `addXRef()`:
 ```
-	foreach($XRF[$song['Work_ID']] as $xrf) $cwr->addXRef($xrf);
+	$cwr->addXRef(array( 
+		'Organisation_Code'	=> 101, // This work has an existing registration ID at SOCAN
+		'Identifier'		=> 12345678,
+		'Identifier_Type'	=> 'W',
+		'Validity'		=> 'Y' // For example purposes - this is not a real ID number!
+		));
+
 ```
 
 6. Add song shareholder details using `addShareholder()`:
