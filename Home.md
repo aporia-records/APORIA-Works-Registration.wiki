@@ -28,20 +28,16 @@ $cwr = new WorksRegistration($submitter_code, $submitter_ipi);
 4. Add share and collection rights (by territory) using `NewShare()` and `addTerritory()`:
 ```
 	foreach($shares as $share)
-		if($share['Work_ID'] == $song['Work_ID'])
-		{
-			$cwr->NewShare($share);
-
-			foreach($Territory[$share['Territory_Set']] as $territory)
-				$cwr->addTerritory($territory['TIS_Number'], $territory['Indicator']);
-		}
+	{
+		$cwr->NewShare($share);
+		foreach($Territory[$share['Territory_Set']] as $territory)
+			$cwr->addTerritory($territory['TIS_Number'], $territory['Indicator']);
+	}
 ```
 
 5. Add existing society registration numbers using `addXRef()`:
 ```
-	if(isset($XRF[$song['Work_ID']]))
-		foreach($XRF[$song['Work_ID']] as $xrf)
-			$cwr->addXRef($xrf);
+	foreach($XRF[$song['Work_ID']] as $xrf) $cwr->addXRef($xrf);
 ```
 
 6. Add song shareholder details using `addShareholder()`:
