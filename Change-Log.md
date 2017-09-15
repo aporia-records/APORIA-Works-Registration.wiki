@@ -20,6 +20,7 @@
 - addPerformer(): now returns the correct index of new names
 - 'REC' : fixed a bug that prevented mulitiple ISRCs from generating mulitple records
 - group record count is now correct in cases with multiple transaction groups
+- Publishers without ownership shares (e.g. administrators) now included in the SPU chain if collection shares are defined
 
 **MINOR CHANGES**
 - 'REC' record output: rewrote encoding loop
