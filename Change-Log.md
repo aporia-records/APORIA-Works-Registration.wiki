@@ -15,3 +15,17 @@
    (this is useful if the society in question has trouble evaluating TIS equations)
 - Added new functions for use with master-side metadata: addRightsholder(), addContributor(), removeWorkDetail()
 
+### 2017-09-15 -- v1.42 changes:
+**BUG FIXES**
+- addPerformer(): now returns the correct index of new names
+- 'REC' : fixed a bug that prevented mulitiple ISRCs from generating mulitple records
+- group record count is now correct in cases with multiple transaction groups
+
+**MINOR CHANGES**
+- 'REC' record output: rewrote encoding loop
+
+**NEW FEATURES**
+- 'REC' record output: added ISRC and EAN/UPC validity checks - now will not include invalid values in 'REC' record types
+- encode_cwr(): invalid IPI numbers now replaced universally with spaces
+- validateShares(): collection values now checked as part of shares validation - will fail if the collection values in a specified territory sum to zero
+- addPerformer(): artists/performers will now be matched using an IPI value, if one is specified
