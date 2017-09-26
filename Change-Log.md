@@ -39,9 +39,9 @@
 
 ### 2017-09-26 -- v1.43 IPI Name Number bug fix/maintenance:
 **BUG FIXES**
-- `cwr_lib.php:` leading zeros were removed from IPI Name numbers after the last update -- now fixed
+- `encode_cwr():` leading zeros were removed from IPI Name numbers after the last update -- now fixed
 - `writeCWR():` now fails if Submitter Name is missing in the shareholders array
 
 **MINOR CHANGES**
 - `validateWork():` now checks the Text Music Relationship for a valid entry, replaces invalid entries with spaces
-- `cwr_lib.php:` error messages now added to the messages array, rather than displayed via `printf()`
+- `encode_cwr():` error messages now added to the messages array, rather than displayed via `printf()`
