@@ -1,5 +1,6 @@
 ### 2017-08-28 -- v1.4 (Initial GPL release)
- 
+
+***
 
 ### 2017-08-30 -- v1.41 (TIS Rewriting rules based on receiver society)
 **BUG FIXES**
@@ -15,7 +16,8 @@
 - TISrewrite: will re-write TIS territories as individual territories to Include for specific societies
    (this is useful if the society in question has trouble evaluating TIS equations)
 - Added new functions for use with master-side metadata: `addRightsholder()`, `addContributor()`, `removeWorkDetail()`
- 
+
+***
 
 ### 2017-09-15 -- v1.42 changes:
 **BUG FIXES**
@@ -33,6 +35,7 @@
 - `validateShares():` collection values now checked as part of shares validation - will fail if the collection values in a specified territory sum to zero
 - `addPerformer():` artists/performers will now be matched using an IPI value, if one is specified
  
+***
 
 ### 2017-09-26 -- v1.43 IPI Name Number bug fix/maintenance:
 **BUG FIXES**
