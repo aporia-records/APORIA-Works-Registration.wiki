@@ -67,4 +67,5 @@
 **NOTES** 
 1. Some societies (e.g. BMI and CMRRA) ignore the Include/Exclude Indicator flag, and merely set their TIS territory collection values in an additive (rather than subtractive) fashion.  Although the CWR Functional Specifications do not specify that the collection values on an SPT record must be zero, in practice they do at societies that ignore the indicator flag.
 2. Thank you to Peter Klauser @ SUISA for contributing the IPI Name Number checksum formula. 
-3. Mod 10/Luhn test was sourced from the wikipedia article (https://en.wikipedia.org/wiki/Luhn_algorithm)
+3. Mod 10/Luhn test was sourced from the wikipedia article  
+(https://en.wikipedia.org/wiki/Luhn_algorithm)
