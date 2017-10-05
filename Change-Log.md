@@ -1,8 +1,8 @@
-### 2017-08-28 -- v1.4 (Initial GPL release)
+### 2017-08-28 — v1.4 — Initial GPL release
 
 ***
 
-### 2017-08-30 -- v1.41 (TIS Rewriting rules based on receiver society)
+### 2017-08-30 — v1.41 — TIS Rewriting rules based on receiver society
 **BUG FIXES**
 - Fixed import of 'REC' record types
 - Fixed `sortShares()` so that the Shares array index still starts at 1 rather than 0.
@@ -19,7 +19,7 @@
 
 ***
 
-### 2017-09-15 -- v1.42 changes:
+### 2017-09-15 — v1.42
 **BUG FIXES**
 - `addPerformer():` now returns the correct index of new names
 - `'REC'` : fixed a bug that prevented mulitiple ISRCs from generating mulitple records
@@ -37,7 +37,7 @@
  
 ***
 
-### 2017-09-26 -- v1.43 IPI Name Number bug fix/maintenance:
+### 2017-09-26 — v1.43 — IPI Name Number bug fix/maintenance:
 **BUG FIXES**
 - `encode_cwr():` leading zeros were removed from IPI Name numbers after the last update -- now fixed
 - `writeCWR():` now fails if Submitter Name is missing in the shareholders array
@@ -45,3 +45,26 @@
 **MINOR CHANGES**
 - `validateWork():` now checks the Text Music Relationship for a valid entry, replaces invalid entries with spaces
 - `encode_cwr():` error messages now added to the messages array, rather than displayed via `printf()`
+
+***
+
+### 2017-10-05 — v1.44 — IPI Name Number and ISWC checksum testing
+
+**BUG FIXES**
+- `addTerritory():` Collection values now automatically set to zero if the current territory is being excluded - see _note 1_ below
+
+**MINOR CHANGES**
+- `validateShare():` now checks that SPT collection values are within the valid range
+- `encode_cwr():` now checks that IPI Base Numbers follow the valid pattern and that IPI Name Numbers have valid checksums, replaces invalid values with blanks
+- `callback_check_ipi:` renamed to callback_lookup_ipi for clarity
+
+**NEW FEATURES**
+- `is_valid_ipi_base():` tests whether an IPI Base Number follows the valid format; the check digit is not verified
+- `is_valid_ipi_name():` tests whether an IPI Name number has a valid checksum - see _note 2_ below
+- `is_valid_iwsc():` tests whether an ISWC string follows the valid pattern format and has a valid check digit
+- `checkLuhn():` Luhn algorithm validity check - see _note 3_ below
+
+**NOTES** 
+1. Some societies (e.g. BMI and CMRRA) ignore the Include/Exclude Indicator flag, and merely set their TIS territory collection values in an additive (rather than subtractive) fashion.  Although the CWR Functional Specifications do not specify that the collection values on an SPT record must be zero, in practice they do at societies that ignore the indicator flag.
+2. Thank you to Peter Klauser @ SUISA for contributing the IPI Name Number checksum formula. 
+3. Mod 10/Luhn test was sourced from the wikipedia article (https://en.wikipedia.org/wiki/Luhn_algorithm)
