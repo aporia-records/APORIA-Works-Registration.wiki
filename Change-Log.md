@@ -70,6 +70,8 @@
 3. Mod 10/Luhn test was sourced from the wikipedia article  
 (https://en.wikipedia.org/wiki/Luhn_algorithm)
 
+***
+
 ### 2017-11-24 — v1.45 — IP Number and IPI Name Number distinction
 
 **CHANGES**
