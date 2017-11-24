@@ -73,7 +73,7 @@
 ### 2017-11-24 — v1.45 — IP Number and IPI Name Number distinction
 
 **CHANGES**
-- `'IP Number'` and `'IPI Name Number'` have now been completely separated, as per the CWR spec.
+- `'IP Number'` and `'IPI Name Number'` have now been completely separated within the internal data model.
 - `addShareholder():` now requires `IP_Number` in the argument array.  IPI Name Numbers are only required for controlled shareholders.
 
 **BUG FIXES**
