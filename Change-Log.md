@@ -69,3 +69,14 @@
 2. Thank you to Peter Klauser @ SUISA for contributing the IPI Name Number checksum formula. 
 3. Mod 10/Luhn test was sourced from the wikipedia article  
 (https://en.wikipedia.org/wiki/Luhn_algorithm)
+
+### 2017-10-05 — v1.45 — IP Number and IPI Name Number distinction
+
+**CHANGES**
+- `'IP Number'` and `'IPI Name Number'` have now been completely separated, as per the CWR spec.
+- `addShareholder():` now requires `IP_Number` in the argument array.  IPI Name Numbers are only required for controlled shareholders.
+
+**BUG FIXES**
+- `encode_cwr():` IPI Name Numbers that evaluate to zero are now replaced by spaces, as per the CWR spec.
+
+
