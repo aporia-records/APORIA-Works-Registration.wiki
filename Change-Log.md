@@ -81,4 +81,23 @@
 **BUG FIXES**
 - `encode_cwr():` IPI Name Numbers that evaluate to zero are now replaced by spaces, as per the CWR spec.
 
+***
+### 2017-12-01 — v1.46 — changes based on feedback from Matija Kolarić <i@matijakolaric.com>:
+`AporiaWorksRegistration.php`:
+- additional validity checks around track-level metadata and Alternative Titles
+- `validateshares():` now checks if controlled writers have at least one collection territory defined 
+- `validateshares():` now checks if 'Shares Change' when Subpublished entered was not one of 'N' or 'Y' - replaces with 'N'
+- `addShareholder():` added support for 'Publisher Unknown Indicator' and 'Writer Unknown Indicator'
+- added support for Special Agreements Indicator in `SPU`/`OPU` records
+- `addTerritory():` now fails if the TIS Numeric Code does not exist in the TIS lookup table.
+- `NewWork():` now checks ISWC validity, and replaces invalid ISWCs with spaces.
+- `'Recorded_Flag'` renamed to `'Recorded_Indicator'` for consistency with the published CWR specifications.
+- New function `getISRCs():` returns an array of ISRC codes linked to a Work
+- New setting: `$this->Transliterate` - if this is set `TRUE`, then the function `transliterate()` (in cwr-lib) will be used to transliterate non-valid characters to their valid equivalents.  This will slow processing down, so you may wish to disable it.
 
+`cwr-lib.php:`
+- the functions for CISAC validation have been reworked into the following:
+    - `is_valid_ipi_name():`	verifies the 2 digit checksum of an IPI Name Number string
+    - `is_valid_ipi_base():`	verifies the check digit of an IPI Base Number string
+    - `is_valid_iswc():`	verifies the check digit of an ISWC string
+- `is_not_array():` new function that reverses the booleen result of is_array()
