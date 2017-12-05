@@ -28,8 +28,7 @@ function is_valid_ipi_name($ipi_name_number)
 ```
 
 # ISWC and IPI Base Numbers
-The algorithm for calculating the check digit in both ISWCs and IPI Base Numbers can be found in the following document:  
-[ISO/TC 46/SC 9 N 268](http://www.lac-bac.gc.ca/iso/tc46sc9/docs/sc9n268.pdf), pp 13-14
+The algorithm for calculating the check digit in both ISWCs and IPI Base Numbers can be found in the document [ISO/TC 46/SC 9 N 268](http://www.lac-bac.gc.ca/iso/tc46sc9/docs/sc9n268.pdf), pp 13-14
   
 - For ISWCs, the 'T' in the first position is given a value of 1.  
 - For IPI Base Numbers, the 'I' in the first position is given a value of 2.
