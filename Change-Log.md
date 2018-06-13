@@ -110,4 +110,4 @@
  - bugfix: `PER` (performer) records were being skipped.  Fixed with new function `getPerfomers()`
  - bugfix: `HDR` - submitter name was not found if the `IP_Number` differed from the `IPI_Name_Number`
  - bugfix: whitespace now trimmed from `IPI_Name_Number`, `IPI_Base_Number` and `ISWC` in the validation functions
- - bugfix: a`ddPerformer()` - was not working if there were more than 1 performer per work - now fixed
+ - bugfix: `addPerformer()` - was not working if there were more than 1 performer per work - now fixed
