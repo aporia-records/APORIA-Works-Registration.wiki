@@ -105,9 +105,9 @@
 ***
 
 ### 2018-06-13 — v1.47 — bug fixes:
- - transliterate() - now uses Language_Code for specific rules
- - New runtime setting: $this->No_Society_Code.  Default is 99 as per most recent lookup tables, but can optionally be set to ''.
- - bugfix: PER (performer) records were being skipped.  Fixed with new function getPerfomers()
- - bugfix: HDR - submitter name was not found if the IP_Number differed from the IPI_Name_Number
- - bugfix: whitespace now trimmed from IPI Name Number, IPI Base Number and ISWC in the validation functions
- - bugfix: addPerformer - was not working if there were more than 1 performer per work - now fixed
+ - `transliterate()` - now uses Language_Code for specific rules
+ - New runtime setting: `$this->No_Society_Code`.  Default is `99` as per most recent lookup tables, but can optionally be set to ''.
+ - bugfix: `PER` (performer) records were being skipped.  Fixed with new function `getPerfomers()`
+ - bugfix: `HDR` - submitter name was not found if the `IP_Number` differed from the `IPI_Name_Number`
+ - bugfix: whitespace now trimmed from `IPI_Name_Number`, `IPI_Base_Number` and `ISWC` in the validation functions
+ - bugfix: a`ddPerformer()` - was not working if there were more than 1 performer per work - now fixed
