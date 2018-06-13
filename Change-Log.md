@@ -102,7 +102,7 @@
     - `is_valid_iswc():`	verifies the check digit of an ISWC string
 - `is_not_array():` new function that reverses the booleen result of is_array()
 
-
+***
 
 ### 2018-06-13 — v1.47 — bug fixes:
  - transliterate() - now uses Language_Code for specific rules
