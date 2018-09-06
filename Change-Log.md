@@ -112,3 +112,24 @@
  - bugfix: whitespace now trimmed from `IPI_Name_Number`, `IPI_Base_Number` and `ISWC` in the validation functions
  - bugfix: `addPerformer()` - was not working if there were more than 1 performer per work - now fixed
  - bugfix: Lower case titles were being filtered out.  Now they are correctly converted to upper case.
+
+***
+
+### 2018-09-06 — v1.48 — bug fixes:
+`AporiaWorksRegistration.php`:
+ - `CWR_Revision`: now defaults to revision 1 if CWR version is set to 2.2
+ - `addShareholder()`: now correctly returns true if a shareholder was successfully added
+ - Publisher roles now correctly sorted: The first SPU record within a chain must be for an Original Publisher or Income Participant (`Publisher Type = “E” or “PA”`).
+ - empty/null values for Society Code fields are now outputted correctly
+ - `setXRef()`: will now skip any record with an Organisation Code of '000' or '099'
+ - `addShareholder()`: Now strips invalid Society Codes and replaces with the No Society value
+ - `addPerformer()`: Now converts names to upper-case
+
+`cwr-lib.php`:
+ - `ISRC_Validity flag` is now set after checking the ISRC supplied for a `'REC'` record type
+
+
+New functions:
+ - `addAltTitle(title, type, language)` - will add an ALT list entry
+ - `getAltTitles()` - returns the ALT list array
+ - `removeShare()` - removes the current share and reindexes the shares array within the work
